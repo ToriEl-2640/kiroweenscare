@@ -15,7 +15,7 @@
 
 3. **Deploy:**
    ```bash
-   cd /workspaces/kiroweenscare
+   # run from the repository root (vercel.json configures the build)
    vercel --prod
    ```
 
@@ -40,27 +40,13 @@
    netlify deploy --prod --dir=dist
    ```
 
-## Option 3: GitHub Pages (Free - 5 minutes)
+## Option 3: GitHub Pages
 
-1. **Install gh-pages:**
-   ```bash
-   cd kiroweenscare-app
-   npm install --save-dev gh-pages
-   ```
+The repository includes `.github/workflows/deploy.yml`, which builds `kiroweenscare-app` and publishes it on every push to `main`.
 
-2. **Add to package.json:**
-   ```json
-   "homepage": "https://yourusername.github.io/kiroweenscare",
-   "scripts": {
-     "predeploy": "npm run build",
-     "deploy": "gh-pages -d dist"
-   }
-   ```
-
-3. **Deploy:**
-   ```bash
-   npm run deploy
-   ```
+1. In the repository, go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+2. Push to `main` (or run the workflow from the **Actions** tab).
+3. The site is served at `https://<owner>.github.io/<repository>/`. The workflow sets `VITE_BASE` so asset paths work under that sub-path.
 
 ## Option 4: Manual Upload (No CLI needed)
 
@@ -80,13 +66,7 @@
 ## After Deployment
 
 1. Copy your deployment URL
-2. Update README.md:
-   ```markdown
-   ## 🎬 Demo
-   
-   **Live App:** https://your-app-url.vercel.app
-   **Demo Video:** [Coming soon]
-   ```
+2. Update the **Demo** section of README.md with the new URL.
 
 3. Test the live app
 4. Commit and push changes
