@@ -82,12 +82,18 @@ npm run dev
 
 Visit `http://localhost:5173` to start haunting your code!
 
+Other scripts (run from `kiroweenscare-app`): `npm run build` (production build into `dist/`), `npm run preview` (serve the build), `npm run lint` (ESLint).
+
+`example-cursed-code.js` in the repository root is sample code to paste into the analyzer. `node test-analysis.js` runs a standalone copy of the analysis logic against a small sample and prints the result.
+
 ## 📦 Deployment
 
 ```bash
 npm run build
 # Deploy the dist/ folder to Vercel, Netlify, or any static host
 ```
+
+The repository ships a `vercel.json` (used for the live app) and a GitHub Pages workflow (`.github/workflows/deploy.yml`). See [DEPLOY.md](DEPLOY.md) for step-by-step instructions and [TROUBLESHOOTING.md](TROUBLESHOOTING.md) if something breaks. The detection rules are documented in [MONSTERS.md](MONSTERS.md).
 
 ## 🏆 Kiroween Hackathon
 

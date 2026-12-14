@@ -4,7 +4,6 @@ export function analyzeCode(code, language) {
 
   // Ghost: Unused variables
   const varPattern = /(?:var|let|const)\s+(\w+)\s*=/g
-  const usedVars = new Set()
   let match
   
   while ((match = varPattern.exec(code)) !== null) {
